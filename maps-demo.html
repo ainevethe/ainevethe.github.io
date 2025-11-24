@@ -1,0 +1,251 @@
+---
+layout: page
+title: "GIS Maps Plugin Demo"
+description: "Interactive maps with custom GIS features"
+header-img: "img/home-bg.png"
+---
+
+<h2>Custom GIS Maps Plugin</h2>
+
+<p>This page demonstrates the capabilities of our custom GIS maps plugin built on Leaflet.js. The plugin provides powerful features for embedding interactive maps with markers, polygons, GeoJSON support, and more.</p>
+
+<hr>
+
+<h3>Basic Map with Single Marker</h3>
+<p>A simple interactive map centered on New York City with a single marker.</p>
+
+<div class="gis-map-container">
+    <div id="map1" class="gis-map"></div>
+</div>
+
+<hr>
+
+<h3>Map with Multiple Markers</h3>
+<p>A map showing multiple locations with custom popups.</p>
+
+<div class="gis-map-container">
+    <div id="map2" class="gis-map"></div>
+</div>
+
+<hr>
+
+<h3>Map with Shapes and Polygons</h3>
+<p>Demonstrating polygon, polyline, and circle overlays.</p>
+
+<div class="gis-map-container">
+    <div id="map3" class="gis-map"></div>
+</div>
+
+<hr>
+
+<h3>Map with Layer Control and Measure Tools</h3>
+<p>Switch between different base maps and use the measure tool to calculate distances.</p>
+
+<div class="gis-map-container large">
+    <div id="map4" class="gis-map"></div>
+</div>
+
+<hr>
+
+<h2>Usage Examples</h2>
+
+<h3>1. Basic Map Initialization</h3>
+<pre><code class="language-javascript">// Create a basic map
+var map = new GISMap('mapContainer', {
+    center: [40.7128, -74.0060],
+    zoom: 12
+});
+</code></pre>
+
+<h3>2. Adding Markers</h3>
+<pre><code class="language-javascript">// Add a single marker
+map.addMarker([40.7128, -74.0060], {
+    popup: '&lt;b&gt;New York City&lt;/b&gt;&lt;br&gt;The Big Apple'
+});
+
+// Add multiple markers
+map.addMarkers([
+    {
+        coords: [40.7128, -74.0060],
+        options: {popup: 'NYC'}
+    },
+    {
+        coords: [34.0522, -118.2437],
+        options: {popup: 'Los Angeles'}
+    }
+]);
+</code></pre>
+
+<h3>3. Adding Shapes</h3>
+<pre><code class="language-javascript">// Add a polygon
+map.addPolygon([
+    [40.7128, -74.0060],
+    [40.7228, -74.0060],
+    [40.7228, -73.9960],
+    [40.7128, -73.9960]
+], {
+    color: '#ff0000',
+    fillOpacity: 0.3,
+    popup: 'Custom Area'
+});
+
+// Add a circle
+map.addCircle([40.7128, -74.0060], 1000, {
+    color: '#0000ff',
+    popup: '1km radius'
+});
+</code></pre>
+
+<h3>4. Loading GeoJSON</h3>
+<pre><code class="language-javascript">// Load GeoJSON from URL
+map.loadGeoJSON('/data/regions.geojson', {
+    style: function(feature) {
+        return {color: feature.properties.color};
+    }
+});
+</code></pre>
+
+<h3>5. Using Jekyll Include</h3>
+<pre><code class="language-liquid">{% raw %}{% include gis-map.html
+   id="myMap"
+   height="600px"
+   center="[40.7128, -74.0060]"
+   zoom="12"
+   measureTools=true
+%}{% endraw %}
+</code></pre>
+
+<hr>
+
+<h2>Features</h2>
+
+<ul>
+    <li><strong>Interactive Maps:</strong> Pan, zoom, and interact with map elements</li>
+    <li><strong>Multiple Markers:</strong> Add single or multiple markers with custom icons</li>
+    <li><strong>Shapes & Polygons:</strong> Draw polygons, polylines, and circles</li>
+    <li><strong>GeoJSON Support:</strong> Load and display GeoJSON data</li>
+    <li><strong>Layer Control:</strong> Switch between different base maps (Street, Satellite, Terrain)</li>
+    <li><strong>Fullscreen Mode:</strong> View maps in fullscreen</li>
+    <li><strong>Measure Tools:</strong> Calculate distances between points</li>
+    <li><strong>Responsive Design:</strong> Works on all devices and screen sizes</li>
+    <li><strong>Custom Popups & Tooltips:</strong> Rich content in popups</li>
+    <li><strong>Easy Integration:</strong> Simple Jekyll include for quick embedding</li>
+</ul>
+
+<script>
+// Demo Map 1: Basic map with single marker
+var demo1 = new GISMap('map1', {
+    center: [40.7128, -74.0060],
+    zoom: 12,
+    layerControl: false
+});
+
+demo1.addMarker([40.7128, -74.0060], {
+    popup: '<h3>New York City</h3><p>The Big Apple - One of the world\'s most iconic cities.</p>'
+});
+
+// Demo Map 2: Multiple markers
+var demo2 = new GISMap('map2', {
+    center: [39.8283, -98.5795],
+    zoom: 4,
+    layerControl: false
+});
+
+var cities = [
+    {coords: [40.7128, -74.0060], options: {popup: '<b>New York City</b><br>Population: 8.3M'}},
+    {coords: [34.0522, -118.2437], options: {popup: '<b>Los Angeles</b><br>Population: 4M'}},
+    {coords: [41.8781, -87.6298], options: {popup: '<b>Chicago</b><br>Population: 2.7M'}},
+    {coords: [29.7604, -95.3698], options: {popup: '<b>Houston</b><br>Population: 2.3M'}},
+    {coords: [33.4484, -112.0740], options: {popup: '<b>Phoenix</b><br>Population: 1.7M'}}
+];
+
+demo2.addMarkers(cities);
+demo2.fitBounds();
+
+// Demo Map 3: Shapes and polygons
+var demo3 = new GISMap('map3', {
+    center: [40.7128, -74.0060],
+    zoom: 11,
+    layerControl: false
+});
+
+// Add a polygon (Central Park)
+demo3.addPolygon([
+    [40.7829, -73.9654],
+    [40.7689, -73.9812],
+    [40.7644, -73.9733],
+    [40.7784, -73.9576]
+], {
+    color: '#00aa00',
+    fillColor: '#00ff00',
+    fillOpacity: 0.3,
+    popup: '<b>Central Park</b><br>843 acres of green space'
+});
+
+// Add a polyline (Broadway)
+demo3.addPolyline([
+    [40.7074, -74.0113],
+    [40.7489, -73.9680],
+    [40.7829, -73.9654]
+], {
+    color: '#ff0000',
+    weight: 4,
+    popup: '<b>Broadway</b><br>Famous NYC street'
+});
+
+// Add a circle
+demo3.addCircle([40.7128, -74.0060], 2000, {
+    color: '#0000ff',
+    fillColor: '#0088ff',
+    fillOpacity: 0.2,
+    popup: '<b>2km Radius</b><br>From Lower Manhattan'
+});
+
+// Demo Map 4: Full features with layer control and measure tools
+var demo4 = new GISMap('map4', {
+    center: [51.505, -0.09],
+    zoom: 13,
+    layerControl: true,
+    measureTools: true,
+    fullscreenControl: true
+});
+
+demo4.addMarker([51.505, -0.09], {
+    popup: '<h3>London</h3><p>Click the measure tool (📏) to calculate distances!</p>',
+    tooltip: 'London, UK'
+});
+
+// Add some points of interest
+var londonPOI = [
+    {coords: [51.5074, -0.1278], options: {popup: '<b>Big Ben</b>', tooltip: 'Big Ben'}},
+    {coords: [51.5014, -0.1419], options: {popup: '<b>Buckingham Palace</b>', tooltip: 'Buckingham Palace'}},
+    {coords: [51.5081, -0.0759], options: {popup: '<b>Tower Bridge</b>', tooltip: 'Tower Bridge'}},
+    {coords: [51.5194, -0.1270], options: {popup: '<b>British Museum</b>', tooltip: 'British Museum'}}
+];
+
+demo4.addMarkers(londonPOI);
+</script>
+
+<style>
+pre {
+    background: #f4f4f4;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 15px;
+    overflow-x: auto;
+}
+
+code {
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+    font-size: 13px;
+}
+
+.gis-map-container {
+    margin: 30px 0;
+}
+
+h3 {
+    margin-top: 30px;
+    color: #333;
+}
+</style>

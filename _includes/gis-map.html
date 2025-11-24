@@ -1,0 +1,69 @@
+<!--
+    GIS Map Include
+    Usage in posts/pages:
+    {% include gis-map.html
+       id="myMap"
+       height="500px"
+       center="[40.7128, -74.0060]"
+       zoom="12"
+    %}
+-->
+
+{% assign map_id = include.id | default: "gisMap" %}
+{% assign map_height = include.height | default: "500px" %}
+{% assign map_class = include.class | default: "" %}
+
+<div class="gis-map-container {{ map_class }}" style="height: {{ map_height }};">
+    <div id="{{ map_id }}" class="gis-map"></div>
+</div>
+
+<script>
+(function() {
+    // Wait for DOM to be ready
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initMap);
+    } else {
+        initMap();
+    }
+
+    function initMap() {
+        // Parse configuration
+        var mapId = '{{ map_id }}';
+        var center = {{ include.center | default: "[51.505, -0.09]" }};
+        var zoom = {{ include.zoom | default: 13 }};
+        var scrollWheelZoom = {{ include.scrollWheelZoom | default: true }};
+        var fullscreenControl = {{ include.fullscreenControl | default: true }};
+        var layerControl = {{ include.layerControl | default: true }};
+        var measureTools = {{ include.measureTools | default: false }};
+
+        // Initialize map
+        var map = new GISMap(mapId, {
+            center: center,
+            zoom: zoom,
+            scrollWheelZoom: scrollWheelZoom,
+            fullscreenControl: fullscreenControl,
+            layerControl: layerControl,
+            measureTools: measureTools
+        });
+
+        {% if include.markers %}
+        // Add markers
+        var markers = {{ include.markers }};
+        map.addMarkers(markers);
+        {% endif %}
+
+        {% if include.geojson_url %}
+        // Load GeoJSON
+        map.loadGeoJSON('{{ include.geojson_url }}');
+        {% endif %}
+
+        {% if include.fit_bounds %}
+        // Fit bounds to markers
+        map.fitBounds();
+        {% endif %}
+
+        // Store map instance globally for custom interactions
+        window['map_' + mapId] = map;
+    }
+})();
+</script>
